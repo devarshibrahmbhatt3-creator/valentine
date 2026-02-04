@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Contract</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffe6eb, #fff);
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 60%;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        color: #b30047;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        font-size: 1.4rem;
+        padding: 15px 30px;
+        margin: 15px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+        transition: transform 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .message {
+        font-size: 1.4rem;
+        margin-top: 20px;
+        color: #333;
+    }
+
+    /* SECOND SCREEN */
+    .final {
+        display: none;
+        height: 100vh;
+        padding: 40px;
+        box-sizing: border-box;
+        position: relative;
+    }
+
+    .letter {
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px;
+        width: 60%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+        font-size: 4rem;
+        text-align: center;
+        margin-bottom: 20px;
+        animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .timer {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .end-line {
+        margin-top: 25px;
+        font-size: 1.4rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    /* SUNFLOWER */
+    .sunflower {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        width: 280px;
+    }
+</style>
+</head>
+<body>
+
+<!-- FIRST SCREEN -->
+<div class="center" id="proposal">
+    <h1>Will you be my Valentine forever?</h1>
+
+    <div class="buttons">
+        <button onclick="yesClick()">YES</button>
+        <button onclick="yesClick()">YES</button>
+    </div>
+
+    <div class="message" id="status"></div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="final" id="finalScreen">
+    <div class="letter">
+        <div class="heart">❤️</div>
+
+        <p>
+            OH NO!............. NOW YOU ARE STUCK WITH ME FOREVER.
+        </p>
+
+        <p>
+        <strong>LEGAL NOTICE:</strong><br><br>            
+        By clicking YES nine (9) times, you have knowingly entered an
+        irreversible agreement involving eternal affection,
+        shared snacks, emotional dependency, unlimited memes,
+        and permanent commitment until the end of time.
+        Escape routes are not supported.<br><br>
+        ps always love you more.
+        </p>
+
+        <div class="timer" id="timer"></div>
+
+        <div class="end-line">
+            IT STARTED WITH YOU ENDED WITH US
+        </div>
+
+        <div style="font-size:3rem; margin-top:10px;">❤️</div>
+    </div>
+
+    <img class="sunflower" 
+         src="https://upload.wikimedia.org/wikipedia/commons/4/40/Sunflower_sky_backdrop.jpg"
+         alt="Sunflowers">
+</div>
+
+<script>
+    let count = 0;
+
+    const texts = [
+        "Are you sure?",
+        "Pakka?",
+        "You are brave",
+        "It is the last time you have to click",
+        "Ha ha fooled you",
+        "One more time",
+        "You are just dumb at this point",
+        "Trust me it is the last one",
+        "Okay now no escape"
+    ];
+
+    function yesClick() {
+        if (count < texts.length) {
+            document.getElementById("status").innerText = texts[count];
+            count++;
+        }
+
+        if (count === texts.length) {
+            setTimeout(showFinal, 600);
+        }
+    }
+
+    function showFinal() {
+        document.getElementById("proposal").style.display = "none";
+        document.getElementById("finalScreen").style.display = "block";
+        startTimer();
+    }
+
+    function startTimer() {
+        let seconds = 0;
+        setInterval(() => {
+            seconds++;
+
+            const years = Math.floor(seconds / 31536000);
+            const decades = Math.floor(years / 10);
+            const centuries = Math.floor(years / 100);
+
+            document.getElementById("timer").innerText =
+                `Forever Timer:
+                 ${seconds} seconds |
+                 ${years} years |
+                 ${decades} decades |
+                 ${centuries} centuries`;
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
